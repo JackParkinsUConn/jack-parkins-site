@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jack Parkins | Now Showing</title>
+<meta name="description" content="Jack Parkins's portfolio as live television: eleven channels of AI courses, tools, data products and research.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121417'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='700' font-size='26' fill='white'%3EJP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800;900&family=Barlow+Condensed:ital,wght@0,600;1,800;1,900&family=Baloo+2:wght@500;700;800&family=IBM+Plex+Mono:wght@400;600;700&family=Playfair+Display:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Bowlby+One&family=Yeseva+One&family=VT323&family=Covered+By+Your+Grace&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tv.css?v=3">
+</head>
+<body>
+<main id="tv">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="intro"><b>Jack Parkins</b><span>Now showing on every channel</span></div>
+
+  <section class="ch" id="c2" data-n="2" data-show="The Jack Parkins Report" data-what="Tonight: a student builds UConn's AI course">
+    <h1 class="sr">Jack Parkins</h1>
+    <div class="in">
+      <div class="lower">
+        <div class="kick" data-a="wipe"><span class="tag"></span><span class="who"><b>Jack Parkins</b> <i>Statistical Data Science, UConn</i></span></div>
+        <div class="head" data-a="wipe" style="--d:.12s"><h2></h2><p></p></div>
+        <div class="row" data-a="up" style="--d:.5s"><button class="go" type="button"></button><div class="dots" role="group" aria-label="Stories"></div></div>
+      </div>
+      <div class="tick" data-a="up" style="--d:.3s" aria-hidden="true"><b>LIVE</b><div><p></p></div></div>
+    </div>
+  </section>
+
+  <section class="ch" id="c3" data-n="3" data-show="GRAD 5300: Class Is In Session" data-what="Inside the AI course I'm helping UConn build">
+    <div class="in">
+      <div class="note" data-a="up" style="--d:.9s">
+        <div class="txt" aria-live="polite"><h2 class="sr"></h2><p></p><div class="count" aria-live="off" hidden></div></div>
+        <div class="row"><button class="next" type="button">Next Lesson</button><button class="prev" type="button" aria-label="Previous lesson">Back</button><span class="num"></span><a href="https://today.uconn.edu/2026/12/new-graduate-class-on-artificial-intelligence-to-culminate-in-students-offering-policy-recommendations-to-state-legislators/" target="_blank" rel="noopener">Read It in UConn Today</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="c4" data-n="4" data-show="Pocket: The Film Room" data-what="Read the defense, find the open man">
+    <div class="in">
+      <div class="lead"><h2 data-a="wipe">Pocket</h2><p data-a="up" style="--d:.3s">My daily basketball game. Run the pick-and-roll, read the defense, find the open man.</p></div>
+      <div class="quiz" data-a="left" style="--d:.4s"><span class="rd"></span><div aria-live="polite"><div class="q"></div></div><div class="ans"></div><div class="say" aria-live="polite"></div></div>
+    </div>
+  </section>
+
+  <section class="ch" id="c5" data-n="5" data-show="Ballion Tonight" data-what="Sports trivia where obvious answers lose">
+    <div class="in">
+      <div class="lead" data-a="slam"><h2>Ballion</h2><p>The daily trivia game I built where rarer answers score higher. 200 people a day were playing in its first week.</p></div>
+      <div class="quiz" data-a="left" style="--d:.35s"><div class="q"></div><div class="ans"></div><div class="say" aria-live="polite"></div></div>
+      <div class="bug" data-a="up" style="--d:.6s"><b>BLN</b><span class="pts">0</span><span class="rd"></span><span class="shotn">Rarer answer, longer shot</span></div>
+    </div>
+  </section>
+
+  <section class="ch" id="c8" data-n="8" data-show="The Win Forecast" data-what="NBA records, predicted like weather">
+    <div class="in">
+      <div class="out" data-a="up"><small>Your team's season</small><div class="rec">41-41</div><h2 aria-live="polite"></h2><div class="near"></div></div>
+      <div class="ctl" data-a="left" style="--d:.3s">
+        <p>The real regression from my 45-page NBA paper (R&sup2; = 96.76%). Move a stat and the sky moves with it. <a href="nba-win-percentage-paper.pdf" target="_blank" rel="noopener">Read the paper</a></p>
+        <div class="sl8"></div><div class="pre"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="c11" data-n="11" data-show="Beat the Host" data-what="You against a Python script, five charts">
+    <div class="in">
+      <div class="top"><div class="lead"><h2 data-a="wipe">Beat the Host</h2><p data-a="up" style="--d:.35s">TURBO, my autonomous trading agent, runs live money on Robinhood. It made 10% in four live weeks, against 6% for a competing LLM agent.</p></div>
+      <div class="score" data-a="left" style="--d:.4s"><div>You<b class="you">0</b></div><div>Host<b class="bot">0</b></div><span class="rd"></span></div></div>
+      <div class="desk" data-a="up" style="--d:.55s"><p class="q" aria-live="polite"></p><div class="act"></div><small>Made-up prices, no money, and a stand-in rule. TURBO's own strategy stays off the air.</small><p class="sr"></p></div>
+    </div>
+  </section>
+
+  <section class="ch" id="c13" data-n="13" data-show="The Great Lead Migration" data-what="Lead 225 leads to 15 hungry sales reps">
+    <div class="in"><h2 data-a="fade">The Great Lead Migration</h2><div class="low" data-a="up" style="--d:.5s"><div class="cap" aria-live="polite"></div><div class="reps" role="group" aria-label="Sales reps. Choose one to send leads there."></div><div class="row"><div class="cnt"></div><button class="send" type="button">Send in the Agents</button></div></div></div>
+  </section>
+
+  <section class="ch" id="c24" data-n="24" data-show="GoldFlow! (Paid Programming)" data-what="Stop typing it in twice">
+    <div class="in">
+      <div class="lead"><h2 data-a="slam"></h2><p class="sub" data-a="up" style="--d:.2s"></p><button class="but" type="button" data-a="slam" style="--d:.4s"></button><ul></ul></div>
+      <div class="deal" data-a="slam" style="--d:.5s"></div><p class="sr live" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="ch" id="c38" data-n="38" data-show="Slide Rescue" data-what="Six things are wrong with this slide">
+    <div class="in"><div class="lead"><h2 data-a="wipe">Slide Rescue</h2><p data-a="up" style="--d:.3s">At Ensono I built ensono-brand, a company-wide Claude Skill that puts every PowerPoint, Word doc, web page and email on brand.</p>
+      <div class="game" data-a="up" style="--d:.5s"><div class="met"><span><i></i></span><b></b></div><div class="say" aria-live="polite"></div><div class="bugs" role="group" aria-label="Problems to fix"></div><button class="rev" type="button"></button></div></div></div>
+  </section>
+
+  <section class="ch" id="c57" data-n="57" data-show="Ask Jack's AI, Live" data-what="The lines are open">
+    <div class="in"><div class="pan">
+      <h2 data-a="wipe">You're On the Air</h2>
+      <div class="sr aloud" aria-live="polite"></div><div class="cc" role="region" aria-label="Call transcript" tabindex="0" data-a="up" style="--d:.25s">Caller, go ahead.</div>
+      <div class="qs" data-a="up" style="--d:.4s"></div>
+      <form data-a="up" style="--d:.5s"><label class="sr" for="call">Your question</label><input id="call" maxlength="300" autocomplete="off" placeholder="First-time caller..."><button>Call In</button></form>
+    </div></div>
+  </section>
+
+  <section class="ch" id="c99" data-n="99" data-show="Sign-Off" data-what="Get in touch before the screen goes dark">
+    <div class="in"><nav aria-label="Contact"><h2 data-a="up">That's Our Show.</h2>
+      <a data-a="left" style="--d:.15s;--c:#f2f2f2" href="mailto:jack.c.parkins@gmail.com">Email Jack</a>
+      <a data-a="left" style="--d:.22s;--c:#e6e000" href="https://www.linkedin.com/in/jackparkins1" target="_blank" rel="noopener">LinkedIn</a>
+      <a data-a="left" style="--d:.29s;--c:#00dcdc" href="Parkins_Jack_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a data-a="left" style="--d:.36s;--c:#00d420" href="index.html">The Normal Website</a>
+      <a data-a="left" style="--d:.43s;--c:#ff5fe4" href="#3">Back to Class</a></nav></div>
+  </section>
+
+  <div id="osd" aria-hidden="true"></div><div id="vol" aria-hidden="true"></div>
+  <div id="crt" aria-hidden="true"></div>
+  <div id="guide" role="dialog" aria-modal="true" aria-label="Channel guide" hidden><h2>What's On Jack</h2><ol></ol><a href="index.html">Switch to the Normal Website</a></div>
+</main>
+
+<nav id="bar" aria-label="Remote control">
+  <div class="flip"><button id="dn" type="button" aria-label="Previous channel"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button><button id="up" type="button" aria-label="Next channel"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div>
+  <div id="now" aria-live="polite"><b></b><span></span></div>
+  <button id="gd" type="button" aria-expanded="false" aria-label="Guide"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="txt">Guide</span></button>
+  <button id="snd" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M17 9.5l4 5M21 9.5l-4 5"/></svg><span class="txt">Turn Sound On</span></button>
+  <a class="resume" href="Parkins_Jack_Resume.pdf" target="_blank" rel="noopener">Just the Resume</a>
+</nav>
+<script type="module" src="tv.js?v=4"></script>
+</body>
+</html>

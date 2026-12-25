@@ -1,0 +1,792 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack Parkins | AI, Data Science, and Product</title>
+<meta name="description" content="Jack Parkins is a Statistical Data Science student at the University of Connecticut and an incoming Summer Analyst, Product, at JPMorgan Chase.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121417'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='700' font-size='26' fill='white'%3EJP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f6f2;
+    --surface:#ffffff;
+    --ink:#121417;
+    --text:#3b4048;
+    --muted:#6b717b;
+    --line:#e3e1da;
+    --accent:#1f4fd8;
+    --dark:#0e1116;
+    --dark-2:#161a21;
+    --dark-line:#242a34;
+    --radius:14px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{font-family:'Libre Franklin',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  button,input,textarea{font:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding-left:28px;padding-right:28px}
+  .serif{font-family:Newsreader,Georgia,serif;font-weight:500;letter-spacing:-.02em}
+  .label{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:50;background:rgba(247,246,242,.86);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+  header.scrolled{border-color:var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-weight:700;letter-spacing:-.01em;font-size:16.5px;display:flex;align-items:center;gap:10px}
+  .logo .mark{width:30px;height:30px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12.5px}
+  .links{display:flex;gap:28px;align-items:center;font-size:14.5px;color:var(--text)}
+  .links a:not(.btn):hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:999px;font-size:14.5px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{background:#000;transform:translateY(-1px)}
+  .btn-light{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn-light:hover{border-color:#c9c6bd;transform:translateY(-1px)}
+  .menu-toggle{display:none;background:none;border:0;font-size:22px;cursor:pointer;color:var(--ink)}
+
+  /* HERO */
+  .hero{display:grid;grid-template-columns:1.3fr .7fr;gap:64px;align-items:center;padding-top:80px;padding-bottom:96px}
+  .pill{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--text);background:var(--surface);border:1px solid var(--line);padding:6px 14px 6px 10px;border-radius:999px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 4px #dcfce7}
+  .hero h1{font-size:clamp(56px,8vw,96px);line-height:1;margin:24px 0 20px}
+  .hero .lede{font-size:clamp(17px,1.5vw,19px);color:var(--text);max-width:56ch}
+  .hero .meta{font-size:14px;color:var(--muted);margin-top:14px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;border-radius:18px;box-shadow:0 30px 60px -32px rgba(18,20,23,.45)}
+
+  /* SECTIONS */
+  section{padding:92px 0}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+  .head h2{font-size:clamp(38px,4.8vw,56px);line-height:1.05}
+  .head p{color:var(--muted);max-width:46ch;font-size:15.5px}
+
+  /* PROJECTS */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .trio{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(18,20,23,.3);border-color:#d6d3ca}
+  .kicker{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--muted);margin-bottom:16px}
+  .kicker .type{font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+  .card h3{font-size:23px;font-weight:600;letter-spacing:-.015em;line-height:1.25;margin-bottom:8px}
+  .card .desc{color:var(--text);font-size:15px}
+  .card ul{list-style:none;margin-top:14px;display:grid;gap:8px}
+  .card li{font-size:14.5px;color:var(--text);padding-left:18px;position:relative}
+  .card li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:1.5px;background:var(--accent)}
+  .metric{display:flex;gap:30px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px dashed var(--line)}
+  .metric b{display:block;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:32px;line-height:1.05}
+  .metric span{font-size:12.5px;color:var(--muted)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:22px}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:11.5px;padding:4px 9px;border-radius:6px;background:#f2f1ec;color:var(--text)}
+  .ext{font-size:14.5px;font-weight:600;color:var(--accent);margin-top:16px;display:inline-block}
+  .ext:hover{text-decoration:underline}
+  .ext-row{display:flex;gap:18px;flex-wrap:wrap}
+  /* NBA model playground */
+  .model-card{grid-column:1 / -1}
+  .model-presets{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+  .model-presets button{font:500 13.5px 'Libre Franklin',system-ui,sans-serif;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+  .model-presets button:hover{border-color:var(--accent)}
+  .model-presets button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .model-body{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;margin-top:18px;align-items:start}
+  .model-sliders{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}
+  .model-group{grid-column:1 / -1;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:8px}
+  .model-row label{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;color:var(--text);margin-bottom:2px}
+  .model-row label b{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;color:var(--ink)}
+  .model-row input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+  .model-out{background:#0e1116;color:#e8eaee;border-radius:12px;padding:22px;position:sticky;top:86px}
+  .model-label,.model-eq-label{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8fb0ff}
+  .model-pct{font-family:Newsreader,Georgia,serif;font-size:72px;line-height:1;color:#fff;margin-top:6px}
+  .model-record{font-size:15px;color:#c3c8d1;margin-top:4px}
+  .model-gauge{position:relative;height:8px;border-radius:999px;background:#1d222b;margin:16px 0 12px;overflow:visible}
+  .model-gauge i{position:absolute;left:0;top:0;bottom:0;width:50%;border-radius:999px;background:linear-gradient(90deg,#ff6b6b,#fbbc05 45%,#34a853);transition:width .15s ease}
+  .model-gauge-mark{position:absolute;top:-4px;width:2px;height:16px;background:#6f7887}
+  .model-compare{font-size:14px;color:#c3c8d1;min-height:44px}
+  .model-compare b{color:#fff}
+  .model-eq-label{margin-top:16px}
+  .model-eq{margin-top:8px;font:12px/1.65 'IBM Plex Mono',monospace;color:#c3c8d1;white-space:pre-wrap;word-break:break-word;background:#161a21;border:1px solid #242a34;border-radius:8px;padding:12px}
+  .model-eq .pos{color:#7ee2a8}.model-eq .neg{color:#ff9b9b}.model-eq .zero{color:#6f7887}
+  .model-note{font-size:12.5px;color:var(--muted);margin-top:16px}
+  @media (max-width:900px){.model-card{grid-column:auto}.model-body{grid-template-columns:1fr}.model-out{position:static}.model-sliders{grid-template-columns:1fr}}
+  .card h3 a:hover{color:var(--accent)}
+  .feature{grid-column:span 2;display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:center}
+  .feature h3{font-size:32px}
+  .shot{border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 40px -26px rgba(18,20,23,.5)}
+  .shot img{width:100%;height:auto}
+
+  /* ASK */
+  .ask{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+  .ask-intro h2{font-size:clamp(38px,4.8vw,56px);line-height:1.05;margin-bottom:16px}
+  .ask-intro p{color:var(--text);font-size:16px;margin-bottom:26px;max-width:44ch}
+  .suggest{display:grid;gap:10px}
+  .suggest button{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px 16px;font-size:14.5px;color:var(--ink);cursor:pointer;transition:border-color .15s,transform .15s}
+  .suggest button:hover{border-color:var(--accent);transform:translateX(3px)}
+  .chat{background:var(--dark);border-radius:16px;border:1px solid #1d222b;overflow:hidden;display:flex;flex-direction:column;height:560px;box-shadow:0 30px 60px -34px rgba(14,17,22,.7)}
+  .chat-top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--dark-line)}
+  .chat-top .title{display:flex;align-items:center;gap:10px;color:#e8eaee;font-size:14px;font-weight:600}
+  .chat-top .title i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.15)}
+  .chat-top .model{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#9fb6ff;background:#18223d;padding:4px 10px;border-radius:999px}
+  .log{flex:1;overflow-y:auto;padding:22px 20px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth}
+  .msg{max-width:85%;font-size:15px;line-height:1.55;padding:12px 15px;border-radius:12px;white-space:pre-wrap;word-wrap:break-word}
+  .msg.bot{background:var(--dark-2);border:1px solid var(--dark-line);color:#e3e6eb;align-self:flex-start;border-top-left-radius:4px}
+  .msg.user{background:var(--accent);color:#fff;align-self:flex-end;border-top-right-radius:4px}
+  .msg.error{background:#2a1517;border-color:#4a2327;color:#f3c7c9}
+  .who{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6f7887;margin-bottom:-10px}
+  .who.right{align-self:flex-end}
+  .typing{display:inline-flex;gap:5px;align-items:center;padding:16px 16px}
+  .typing span{width:6px;height:6px;border-radius:50%;background:#8b93a1;animation:blink 1.2s infinite ease-in-out}
+  .typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  .chat form{display:flex;gap:10px;padding:16px 20px 10px;border-top:1px solid var(--dark-line)}
+  .chat input{flex:1;background:var(--dark-2);border:1px solid #2c333e;border-radius:10px;padding:12px 14px;color:#fff;font-size:15px;min-width:0}
+  .chat input::placeholder{color:#6f7887}
+  .chat input:focus{outline:none;border-color:#5b7fe6;box-shadow:0 0 0 3px rgba(91,127,230,.2)}
+  .chat .send{background:#fff;color:var(--ink);border:0;border-radius:10px;padding:0 18px;font-weight:600;font-size:14.5px;cursor:pointer}
+  .chat .send:disabled{opacity:.5;cursor:default}
+  .chat .note{font-size:12px;color:#6f7887;text-align:center;padding:0 20px 14px}
+
+  /* EXPERIENCE */
+  .dark{background:var(--dark);color:#e8eaee}
+  .dark .label{color:#8fb0ff}
+  .dark .head p{color:#9aa1ad}
+  .job{display:grid;grid-template-columns:230px 1fr;gap:40px;padding:32px 0;border-top:1px solid var(--dark-line)}
+  .job:last-child{border-bottom:1px solid var(--dark-line)}
+  .job .org{color:#fff;font-weight:600;font-size:15.5px}
+  .job .when{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#8b93a1;line-height:1.8;margin-top:2px}
+  .job h3{font-size:21px;font-weight:600;color:#fff;letter-spacing:-.01em}
+  .job ul{list-style:none;margin-top:12px;display:grid;gap:9px}
+  .job li{color:#c3c8d1;font-size:15px;padding-left:20px;position:relative}
+  .job li::before{content:"\2192";position:absolute;left:0;color:#5b7fe6}
+  .badge{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11.5px;padding:3px 9px;border-radius:999px;background:#1c2a4d;color:#a9c1ff;margin-left:10px;vertical-align:3px}
+
+  /* PANELS */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .panel.wide{grid-column:1 / -1}
+  .panel.wide p{max-width:78ch}
+  .spot-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+  .spotlight h2{font-size:clamp(36px,4.4vw,52px);line-height:1.05;color:#fff}
+  .spot-copy p{color:#c3c8d1;font-size:16px;margin-bottom:12px}
+  .spot-meta{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;color:#8b93a1}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+  .gallery img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:var(--dark-2);transition:transform .25s ease}
+  .gallery img:hover{transform:translateY(-4px)}
+  .press{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center;margin-top:28px;padding:32px 36px;border:1px solid var(--dark-line);border-radius:16px;background:var(--dark-2)}
+  .press blockquote{font-family:Newsreader,Georgia,serif;font-size:clamp(28px,3.2vw,40px);line-height:1.12;color:#fff}
+  .press figcaption{font-size:13.5px;color:#9aa1ad;margin-top:12px}
+  .press-src{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8fb0ff}
+  .press h3{font-size:17px;font-weight:600;line-height:1.35;color:#fff;margin:10px 0 8px}
+  .press p{color:#c3c8d1;font-size:14.5px}
+  .spot-link{display:inline-block;margin-top:14px;color:#fff;font-weight:600;font-size:14.5px;border-bottom:1px solid #3a4250}
+  .spot-link:hover{border-color:#fff}
+  .press a{display:inline-block;margin-top:14px;color:#fff;font-weight:600;font-size:14.5px;border-bottom:1px solid #3a4250}
+  .press a:hover{border-color:#fff}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .panel h3{font-size:21px;font-weight:600;letter-spacing:-.01em}
+  .panel .sub{font-size:13.5px;color:var(--muted);margin:3px 0 14px}
+  .panel p{color:var(--text);font-size:15px}
+  .nums{display:flex;gap:34px;flex-wrap:wrap;margin-top:20px}
+  .nums b{display:block;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:40px;line-height:1}
+  .nums span{font-size:13px;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+  .chips span{font-size:13px;border:1px solid var(--line);padding:5px 12px;border-radius:999px;color:var(--text);background:var(--surface)}
+  .mini{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:20px 0 6px}
+
+  /* ABOUT */
+  .about{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px}
+  .about h2{font-size:clamp(38px,4.8vw,56px);line-height:1.05}
+  .about p{font-size:17px;color:var(--text);margin-bottom:18px}
+
+  /* CONTACT */
+  .contact{background:var(--dark);border-radius:22px;padding:56px;display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;color:#e8eaee;position:relative;overflow:hidden}
+  .contact::before{content:"";position:absolute;left:-20%;top:-60%;width:80%;height:160%;background:radial-gradient(closest-side,rgba(31,79,216,.35),transparent);pointer-events:none}
+  .contact > *{position:relative}
+  .contact .label{color:#8fb0ff}
+  .contact h2{font-size:clamp(40px,5vw,60px);line-height:1.02;color:#fff;margin-bottom:16px}
+  .contact p{color:#aab1bd;margin-bottom:28px;max-width:40ch}
+  .contact dl{display:grid;gap:14px}
+  .contact dt{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#6f7887}
+  .contact dd a{color:#fff;font-weight:500;border-bottom:1px solid #3a4250}
+  .contact dd a:hover{border-color:#fff}
+  .cform{display:grid;gap:14px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .cform label{display:block;font-size:13.5px;font-weight:500;color:#c3c8d1;margin-bottom:6px}
+  .cform label small{color:#6f7887;font-weight:400;font-size:13.5px}
+  .cform input,.cform textarea{width:100%;background:var(--dark-2);border:1px solid #2c333e;border-radius:10px;padding:12px 14px;color:#fff;font-size:15px}
+  .cform input:focus,.cform textarea:focus{outline:none;border-color:#5b7fe6;box-shadow:0 0 0 3px rgba(91,127,230,.2)}
+  .cform textarea{min-height:130px;resize:vertical}
+  .cform .btn{background:#fff;color:var(--ink);justify-self:start}
+  .cform .btn:disabled{opacity:.6;cursor:default}
+  .hidden{display:none}
+  .status{font-size:14.5px;padding:12px 14px;border-radius:10px;display:none}
+  .status.ok{display:block;background:#12291c;color:#a7e3bd;border:1px solid #1f4630}
+  .status.err{display:block;background:#2a1517;color:#f3c7c9;border:1px solid #4a2327}
+  .status a{text-decoration:underline}
+
+  footer{padding:36px 0 44px;color:var(--muted);font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  footer a:hover{color:var(--ink)}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html,.log{scroll-behavior:auto}.typing span{animation:none}}
+
+  @media (max-width:900px){
+    .links{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:16px;background:var(--bg);padding:18px 28px 24px;border-bottom:1px solid var(--line)}
+    .links.open{display:flex}
+    .menu-toggle{display:block}
+    .hero{grid-template-columns:1fr;gap:32px;padding-top:44px;padding-bottom:64px}
+    .portrait{order:-1;max-width:210px}
+    .grid,.trio,.two,.ask,.about,.contact,.row2{grid-template-columns:1fr}
+    .feature{grid-column:auto;grid-template-columns:1fr}
+    .gallery{grid-template-columns:repeat(2,1fr);gap:10px;margin-top:24px}
+    .spot-head{grid-template-columns:1fr;gap:16px}
+    .press{grid-template-columns:1fr;gap:18px;padding:24px 22px;margin-top:20px}
+    .job{grid-template-columns:1fr;gap:8px}
+    .ask,.about{gap:28px}
+    .chat{height:520px}
+    .contact{padding:36px 24px;gap:36px}
+    section{padding:68px 0}
+  }
+  .tv-row{flex-basis:100%;margin-top:6px}
+  .tv-link{display:inline-flex;align-items:center;gap:10px;padding:8px 0;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none}
+  .tv-link span{border-bottom:1px solid currentColor;padding-bottom:1px}
+  .tv-link:hover .bars,.tv-link:focus-visible .bars{animation:tvflip .5s steps(2) 3}
+  @keyframes tvflip{50%{opacity:.15}}
+  @media (prefers-reduced-motion:reduce){.tv-link .bars{animation:none!important}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <nav class="wrap">
+    <a href="#" class="logo"><span class="mark">JP</span>Jack Parkins</a>
+    <button class="menu-toggle" id="menuBtn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <div class="links" id="links">
+      <a href="#projects">Projects</a>
+      <a href="#ask">Ask My AI</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="Parkins_Jack_Resume.pdf" target="_blank" rel="noopener" class="btn btn-dark">Resume</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div class="reveal">
+      <span class="pill"><span class="dot"></span>Incoming Summer Analyst, Product at JPMorgan Chase</span>
+      <h1 class="serif">Jack Parkins</h1>
+      <p class="lede">I'm a Statistical Data Science student at the University of Connecticut. I build AI tools, automations, and data products for finance and sales teams, and I'm joining JPMorgan Chase on the Product track in summer 2027.</p>
+      <p class="meta">Chicago, Illinois &middot; B.S. expected May 2028</p>
+      <div class="cta">
+        <a href="#projects" class="btn btn-dark">View Projects</a>
+        <a href="#ask" class="btn btn-light">Ask My AI</a>
+        <a href="Parkins_Jack_Resume.pdf" target="_blank" rel="noopener" class="btn btn-light">Download Resume</a>
+        <div class="tv-row"><a href="tv.html" class="tv-link"><svg viewBox="0 0 24 22" width="22" height="20" aria-hidden="true"><path d="M8 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="1.5" y="6" width="21" height="14.5" rx="3.5" fill="currentColor"/><g class="bars"><path fill="#ffd23f" d="M5 9h3v8.5H5z"/><path fill="#2ec4b6" d="M8 9h3v8.5H8z"/><path fill="#ff4d6d" d="M11 9h3v8.5h-3z"/><path fill="#4d7cfe" d="M14 9h3v8.5h-3z"/></g><circle cx="19.6" cy="11" r="1" fill="#fff"/><circle cx="19.6" cy="14.500" r="1" fill="#fff"/></svg><span>Or Watch My Work on TV</span></a></div>
+      </div>
+    </div>
+    <div class="portrait reveal">
+      <picture>
+        <source srcset="headshot.webp" type="image/webp">
+        <img src="headshot.jpg" alt="Headshot of Jack Parkins" width="900" height="1125">
+      </picture>
+    </div>
+  </div>
+
+  <!-- RECENTLY: AI PANEL -->
+  <section id="speaking" class="dark spotlight">
+    <div class="wrap">
+      <div class="spot-head reveal">
+        <div>
+          <div class="label">Recently &middot; AI at UConn</div>
+          <h2 class="serif">Leading the Pro-AI Side</h2>
+        </div>
+        <div class="spot-copy">
+          <p>On Nov. 5, 2026, I led the pro-AI side of a six-student panel on AI and its impact on education and beyond, hosted by AI for Impact and BridgeUSA UConn. The panel was followed by audience questions and small group discussions.</p>
+          <p>Afterward, the Provost&rsquo;s special adviser on AI invited panelists to help build a new graduate AI course. That course became GRAD 5300, and I&rsquo;m now one of its student designers.</p>
+          <div class="spot-meta">Student Panel and Discussion &middot; Rome Ballroom, UConn</div>
+          <a class="spot-link" href="https://dailycampus.com/2026/11/09/uconn-students-to-advise-on-new-ai-course/" target="_blank" rel="noopener">Covered by The Daily Campus &#8599;</a>
+        </div>
+      </div>
+      <div class="gallery reveal">
+        <img src="panel-1.jpg" alt="Jack speaking into a microphone on the AI at UConn student panel" width="600" height="800">
+        <img src="panel-2.jpg" alt="Jack gesturing while answering a question on the panel" width="600" height="800">
+        <img src="panel-3.jpg" alt="Jack seated on stage, making a point with both hands" width="600" height="800" loading="lazy">
+        <img src="panel-4.jpg" alt="Jack seated on stage in a navy suit, speaking to the audience" width="600" height="800" loading="lazy">
+      </div>
+      <div class="press reveal">
+        <figure>
+          <blockquote>&ldquo;AI is my generation&rsquo;s industrial revolution.&rdquo;</blockquote>
+          <figcaption>Jack Parkins, quoted in UConn Today</figcaption>
+        </figure>
+        <div>
+          <div class="press-src">In the News &middot; UConn Today &middot; Dec. 10, 2026</div>
+          <h3>New Graduate Class on AI to Culminate in Students Offering Policy Recommendations to State Legislators</h3>
+          <p>I&rsquo;m one of the students designing GRAD 5300: Foundations of AI, launching Spring 2027. The top three final projects will be presented to Connecticut state officials in Hartford in April.</p>
+          <a href="https://today.uconn.edu/2026/12/new-graduate-class-on-artificial-intelligence-to-culminate-in-students-offering-policy-recommendations-to-state-legislators/" target="_blank" rel="noopener">Read the Article &#8599;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <div class="label">Projects</div>
+          <h2 class="serif">Selected Work</h2>
+        </div>
+        <p>Products and tools I've built across internships, client work, and my own projects.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card feature reveal">
+          <div>
+            <div class="kicker"><span class="type">Product &middot; Live</span><span>Personal project</span></div>
+            <h3>Ballion</h3>
+            <p class="desc">A daily sports trivia game with live multiplayer, where rarer correct answers score higher.</p>
+            <ul>
+              <li>Built and launched the game, reaching 200 daily active players in its first week</li>
+              <li>Designed a rarity scoring algorithm that uses knowledge graph and career stat data to rank athlete prominence and reward rare answers</li>
+            </ul>
+            <a class="ext" href="https://playballion.com" target="_blank" rel="noopener">Play at playballion.com &#8599;</a>
+            <div class="tags"><span class="tag">Knowledge Graphs</span><span class="tag">Scoring Algorithms</span><span class="tag">Real-Time Multiplayer</span></div>
+          </div>
+          <a class="shot" href="https://playballion.com" target="_blank" rel="noopener" aria-label="Open Ballion">
+            <img src="ballion.jpg" alt="Ballion home screen showing The Daily Climb game" width="800" height="506" loading="lazy">
+          </a>
+        </article>
+
+        <article class="card reveal">
+          <div class="kicker"><span class="type">AI Agent &middot; Live Money</span><span>Personal project</span></div>
+          <h3>TURBO Autonomous Trading Agent</h3>
+          <p class="desc">A live-money trading agent on Robinhood, built with Python and Claude Code.</p>
+          <ul>
+            <li>Uses momentum signals, position sizing, and risk controls through REST APIs</li>
+            <li>Includes return attribution to isolate risk-adjusted performance</li>
+          </ul>
+          <div class="metric"><div><b>10% vs. 6%</b><span>Return against a competing LLM agent over four live weeks</span></div></div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Claude Code</span><span class="tag">REST APIs</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="kicker"><span class="type">Research &middot; 45 Pages</span><span>UConn AI Club</span></div>
+          <h3><a href="nba-win-percentage-paper.pdf" target="_blank" rel="noopener">NBA Win Percentage Modeling</a></h3>
+          <p class="desc">A replication and extension of a published regression model for NBA team win percentage, co-authored with Carter Morissette.</p>
+          <ul>
+            <li>Built a cleaned team dataset covering the 2003-04 through 2015-16 seasons in R and SQL</li>
+            <li>Fit a trimmed multiple regression, validated with ANOVA and residual diagnostics</li>
+          </ul>
+          <div class="metric"><div><b>96.76%</b><span>R&sup2;</span></div><div><b>95.05%</b><span>Adjusted R&sup2;</span></div></div>
+          <div class="ext-row">
+            <a class="ext" href="#nba-model">Try the Live Model &#8595;</a>
+            <a class="ext" href="nba-win-percentage-paper.pdf" target="_blank" rel="noopener">Read the Full Paper (PDF) &#8599;</a>
+          </div>
+          <div class="tags"><span class="tag">R</span><span class="tag">SQL</span><span class="tag">Regression</span></div>
+        </article>
+
+        <article class="card model-card reveal" id="nba-model">
+          <div class="kicker"><span class="type">Interactive &middot; Live Model</span><span>From the NBA paper</span></div>
+          <h3>Play With the Model</h3>
+          <p class="desc">This runs the actual regression from the paper (R&sup2; = 96.76%). Drag a stat and the predicted win percentage updates instantly. Sliders are in standard deviations from the 2015-16 league average, the same scale the model was fit on, so leaving everything at 0 gives a .500 team.</p>
+          <div class="model-presets" role="group" aria-label="Scenarios"></div>
+          <div class="model-body">
+            <div class="model-sliders"></div>
+            <div class="model-out" aria-live="polite">
+              <div class="model-label">Predicted win %</div>
+              <div class="model-pct">.500</div>
+              <div class="model-record">41-41</div>
+              <div class="model-gauge"><i></i><span class="model-gauge-mark" style="left:50%"></span></div>
+              <div class="model-compare"></div>
+              <div class="model-eq-label">The equation, live</div>
+              <pre class="model-eq"></pre>
+            </div>
+          </div>
+          <p class="model-note">Coefficients come from Table 4 of the paper. A few signs look backwards (more assists slightly lowers the prediction) because several of these stats move together, the multicollinearity the paper discusses. The model is linear, so extreme slider settings can push past a perfect season; the record is capped at 82-0.</p>
+        </article>
+
+        <div class="trio">
+        <article class="card reveal">
+          <div class="kicker"><span class="type">Client Build</span><span>Connect AI</span></div>
+          <h3>GoldFlow</h3>
+          <p class="desc">An operations tool for a local gold buyer that ended manual double entry.</p>
+          <ul>
+            <li>Pulls live gold spot prices and calculates customer payouts</li>
+            <li>Exports transactions directly to QuickBooks</li>
+          </ul>
+          <div class="tags"><span class="tag">Automation</span><span class="tag">API Integration</span><span class="tag">QuickBooks</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="kicker"><span class="type">Enterprise Tool</span><span>Ensono</span></div>
+          <h3>ensono-brand</h3>
+          <p class="desc">A company-wide Claude Skill that applies brand standards to every deliverable automatically.</p>
+          <ul>
+            <li>Covers PowerPoint, Word, HTML, and email output</li>
+            <li>Shipped as part of the Claude Enterprise rollout for Finance</li>
+          </ul>
+          <div class="tags"><span class="tag">Claude Enterprise</span><span class="tag">Document Automation</span></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="kicker"><span class="type">Sales Automation</span><span>The Cary Company</span></div>
+          <h3>Lead Enrichment and Routing</h3>
+          <p class="desc">A pipeline and set of AI agents that find, rank, and route leads for a 15-person sales team.</p>
+          <ul>
+            <li>AI agents tier prospects and recommend best-fit products for each lead</li>
+            <li>A Python automation routes leads and sends each rep a morning digest</li>
+          </ul>
+          <div class="metric"><div><b>2x</b><span>Leads per rep</span></div><div><b>+40%</b><span>Daily call volume</span></div></div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">LLM APIs</span><span class="tag">Data Enrichment</span></div>
+        </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASK -->
+  <section id="ask" style="padding-top:20px">
+    <div class="wrap ask">
+      <div class="ask-intro reveal">
+        <div class="label">Ask My AI</div>
+        <h2 class="serif">Have a Question?</h2>
+        <p>This assistant answers questions about my experience, projects, and background using my resume. It runs on Claude. Try one of these or ask your own.</p>
+        <div class="suggest">
+          <button type="button" data-q="What did Jack build at Ensono?">What did Jack build at Ensono?</button>
+          <button type="button" data-q="How does Ballion's scoring work?">How does Ballion's scoring work?</button>
+          <button type="button" data-q="What is Jack's technical stack?">What is Jack's technical stack?</button>
+          <button type="button" data-q="What leadership roles has Jack held?">What leadership roles has Jack held?</button>
+          <button type="button" data-q="Tell me about the GRAD 5300 course.">Tell me about the GRAD 5300 course.</button>
+        </div>
+      </div>
+
+      <div class="chat reveal" aria-label="Chat with Jack's AI assistant">
+        <div class="chat-top">
+          <div class="title"><i></i>Jack's AI Assistant</div>
+          <span class="model">Claude</span>
+        </div>
+        <div class="log" id="log" aria-live="polite">
+          <div class="who">Assistant</div>
+          <div class="msg bot">Hi! I can answer questions about Jack's internships, projects, skills, and background. What would you like to know?</div>
+        </div>
+        <form id="askForm" autocomplete="off">
+          <label for="askInput" class="hidden">Your question</label>
+          <input id="askInput" type="text" maxlength="500" placeholder="Ask a question about Jack..." required>
+          <button class="send" type="submit" id="askSend">Send</button>
+        </form>
+        <div class="note">AI answers can be imperfect. For anything important, contact Jack directly.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="dark">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <div class="label">Experience</div>
+          <h2 class="serif">Where I've Worked</h2>
+        </div>
+        <p>Product, finance, and sales teams where I've built and rolled out AI tools.</p>
+      </div>
+
+      <div class="job reveal">
+        <div><div class="org">JPMorgan Chase &amp; Co.</div><div class="when">Chicago, IL<br>Starting June 2027</div></div>
+        <div><h3>Incoming Summer Analyst, Product Track<span class="badge">Incoming</span></h3></div>
+      </div>
+
+      <div class="job reveal">
+        <div><div class="org">Ensono</div><div class="when">Downers Grove, IL<br>June 2026 to Aug. 2026</div></div>
+        <div>
+          <h3>Finance AI Transformation Intern</h3>
+          <ul>
+            <li>Led the Claude Enterprise rollout for Finance, owning stakeholder tiering, provisioning, and adoption tracking across the organization</li>
+            <li>Built and shipped ensono-brand, a company-wide Claude Skill that applies brand standards to PowerPoint, Word, HTML, and email deliverables</li>
+            <li>Drove the organization's model selection strategy (Sonnet vs. Opus), cutting AI spend while preserving quality on about 90% of use cases</li>
+            <li>Delivered a live product training for 40 employees and turned their feedback into the intake criteria now used to scope automation work</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job reveal">
+        <div><div class="org">The Cary Company</div><div class="when">Addison, IL<br>May 2026 to June 2026</div></div>
+        <div>
+          <h3>AI and Automation Intern</h3>
+          <ul>
+            <li>Deployed a lead enrichment pipeline delivering 225 territory-matched leads weekly to 15 reps, doubling per-rep lead volume</li>
+            <li>Built AI agents that tier prospects and recommend best-fit products for each lead, replacing manual prioritization</li>
+            <li>Increased daily sales call volume by 40% with a Python automation that routes prioritized leads and sends each rep a morning digest</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job reveal">
+        <div><div class="org">Connect AI</div><div class="when">Storrs, CT<br>Nov. 2026 to Present</div></div>
+        <div>
+          <h3>Executive Director</h3>
+          <ul>
+            <li>Run UConn's accredited applied AI program (150+ applicants), directing student teams shipping AI systems for local businesses</li>
+            <li>Previously Product Lead: built GoldFlow, a gold buyer app that prices payouts from live spot and exports to QuickBooks</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job reveal">
+        <div><div class="org">Hillside Ventures</div><div class="when">Storrs, CT<br>Nov. 2026 to Present</div></div>
+        <div>
+          <h3>Technology Vertical Lead</h3>
+          <ul>
+            <li>Lead the Technology vertical of UConn's student-run $1M+ venture fund, directing analyst sourcing, diligence, and investment memos</li>
+            <li>Previously an Analyst: trained the analyst class on AI in venture with a framework for which startup moats survive cheap AI</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP + EDUCATION -->
+  <section id="leadership">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <div class="label">Leadership and Education</div>
+          <h2 class="serif">Beyond the Internships</h2>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="panel wide reveal">
+          <h3>GRAD 5300: Foundations of AI, UConn Graduate School</h3>
+          <div class="sub">Student Course Designer &middot; Storrs, CT &middot; Nov. 2026 to Present</div>
+          <p>Selected by the Provost's AI Advisor to co-design UConn's new online graduate AI course, launching Spring 2027. I own the module on building with AI (prompting, RAG, agents, and testing what you build) and co-designed the module on AI ethics and auditing AI-generated work.</p>
+          <div class="mini">My Modules</div>
+          <div class="chips"><span>Building with AI (Owner)</span><span>AI Ethics and Auditing (Co-designer)</span></div>
+          <a class="ext" href="https://today.uconn.edu/2026/12/new-graduate-class-on-artificial-intelligence-to-culminate-in-students-offering-policy-recommendations-to-state-legislators/" target="_blank" rel="noopener">Featured in UConn Today &#8599;</a>
+        </div>
+        <div class="panel reveal">
+          <h3>UConn Interfraternity Council</h3>
+          <div class="sub">Vice President of Scholarship and Community Impact &middot; Nov. 2026 to Present</div>
+          <p>Elected to the six-member executive board that governs UConn's 15 IFC fraternities, where I lead academics and community service. Before that, I led philanthropy for Alpha Delta Phi, running six Special Olympics Connecticut fundraisers with a 112-member committee.</p>
+          <div class="nums">
+            <div><b>15</b><span>Fraternities</span></div>
+            <div><b>~1,000</b><span>Members</span></div>
+            <div><b>6</b><span>Exec board seats</span></div>
+          </div>
+        </div>
+        <div class="panel reveal">
+          <h3>Polymarket</h3>
+          <div class="sub">Growth Team Lead &middot; Jan. 2026 to Present</div>
+          <p>Launched Polymarket at UConn as the sole campus representative, then was promoted to recruit, manage, and incentivize a multi-tier ambassador network.</p>
+          <div class="nums">
+            <div><b>250+</b><span>Signups</span></div>
+            <div><b>$2,500+</b><span>Revenue</span></div>
+            <div><b>~20</b><span>Ambassadors led</span></div>
+          </div>
+        </div>
+        <div class="panel reveal">
+          <h3>University of Connecticut</h3>
+          <div class="sub">College of Liberal Arts and Sciences &middot; Storrs, CT</div>
+          <p>B.S. in Statistical Data Science, Minor in Economics<br>Expected May 2028</p>
+          <div class="mini">Relevant Coursework</div>
+          <div class="chips">
+            <span>Supervised Machine Learning</span><span>Applied Linear Regression</span><span>Statistical Modeling</span><span>Mathematical Statistics</span><span>Design of Experiments</span><span>Data Structures and Object Orientation</span><span>Applied Linear Algebra</span><span>Quantitative Macroeconomics</span>
+          </div>
+        </div>
+        <div class="panel reveal">
+          <h3>Skills</h3>
+          <div class="mini" style="margin-top:14px">Languages and Data</div>
+          <div class="chips"><span>Python</span><span>SQL</span><span>R</span><span>Snowflake</span><span>Excel</span><span>Git</span></div>
+          <div class="mini">AI</div>
+          <div class="chips"><span>LLM APIs</span><span>Claude Code</span><span>MCP</span><span>Claude Skills</span></div>
+          <div class="mini">Methods</div>
+          <div class="chips"><span>Machine Learning</span><span>Regression</span><span>Product Analytics</span><span>Experimental Design</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" style="padding-top:20px">
+    <div class="wrap about">
+      <div class="reveal">
+        <div class="label">About</div>
+        <h2 class="serif">A Little More About Me</h2>
+      </div>
+      <div class="reveal">
+        <p>I grew up in Hinsdale, Illinois, just outside Chicago, and study Statistical Data Science at UConn. I like finding slow, manual workflows, like a sales team ranking leads by hand or a gold buyer re-typing every transaction, and turning them into tools that people actually rely on.</p>
+        <p>I'm into AI and tech, but I also like working with people, which is a big part of why I'm drawn to product. Next summer I'm joining JPMorgan Chase as a Product Summer Analyst in Chicago, where I get to combine finance and technology.</p>
+        <div class="mini">Outside of Work</div>
+        <div class="chips">
+          <span>Green Bay Packers</span><span>Milwaukee Bucks</span><span>Milwaukee Brewers</span><span>College Basketball</span><span>Sports Analytics</span><span>Pickleball</span><span>Hiking</span><span>Sprinting</span><span>Watches</span><span>Breaking Bad</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding-top:20px">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div>
+          <div class="label">Contact</div>
+          <h2 class="serif">Get in Touch</h2>
+          <p>Whether it's an internship, a project, or just a question, send me a message and I'll get back to you.</p>
+          <dl>
+            <div><dt>Email</dt><dd><a href="mailto:jack.c.parkins@gmail.com">jack.c.parkins@gmail.com</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/jackparkins1" target="_blank" rel="noopener">linkedin.com/in/jackparkins1</a></dd></div>
+          </dl>
+        </div>
+
+        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contactForm" class="cform">
+          <input type="hidden" name="form-name" value="contact">
+          <p class="hidden"><label>Leave this field empty <input name="bot-field"></label></p>
+          <div class="row2">
+            <div><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+            <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <div><label for="company">Company or Organization <small>(optional)</small></label><input id="company" name="company" type="text" autocomplete="organization"></div>
+          <div><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+          <div id="formStatus" class="status" role="status" aria-live="polite"></div>
+          <button type="submit" class="btn" id="submitBtn">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Jack Parkins &middot; Psst, this page has a few secrets.</span>
+    <a href="#top">Back to Top</a>
+  </div>
+</footer>
+
+<script>
+  // Header border on scroll
+  const header = document.querySelector('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), {passive: true});
+
+  // Mobile menu
+  const links = document.getElementById('links');
+  const menuBtn = document.getElementById('menuBtn');
+  menuBtn.addEventListener('click', () => menuBtn.setAttribute('aria-expanded', links.classList.toggle('open')));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // Fade in on scroll
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold: .1});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ---------- Ask My AI ----------
+  const log = document.getElementById('log');
+  const askForm = document.getElementById('askForm');
+  const askInput = document.getElementById('askInput');
+  const askSend = document.getElementById('askSend');
+  const history = []; // {role, content} pairs sent to /api/ask
+  let busy = false;
+
+  function addMessage(role, text, extraClass) {
+    const who = document.createElement('div');
+    who.className = 'who' + (role === 'user' ? ' right' : '');
+    who.textContent = role === 'user' ? 'You' : 'Assistant';
+    const msg = document.createElement('div');
+    msg.className = 'msg ' + (role === 'user' ? 'user' : 'bot') + (extraClass ? ' ' + extraClass : '');
+    msg.textContent = text;
+    log.append(who, msg);
+    log.scrollTop = log.scrollHeight;
+    return [who, msg];
+  }
+
+  function showTyping() {
+    const who = document.createElement('div');
+    who.className = 'who';
+    who.textContent = 'Assistant';
+    const t = document.createElement('div');
+    t.className = 'msg bot typing';
+    t.setAttribute('aria-label', 'Assistant is typing');
+    t.innerHTML = '<span></span><span></span><span></span>';
+    log.append(who, t);
+    log.scrollTop = log.scrollHeight;
+    return () => { who.remove(); t.remove(); };
+  }
+
+  async function ask(question) {
+    question = question.trim();
+    if (!question || busy) return;
+    // Secret words (see eggs.js) launch an Easter egg instead of asking the AI.
+    if (window.JPEggs && window.JPEggs.trigger(question)) { askInput.value = ''; return; }
+    busy = true;
+    askSend.disabled = true;
+    askInput.value = '';
+    addMessage('user', question);
+    history.push({role: 'user', content: question});
+    const stopTyping = showTyping();
+
+    let answer = null;
+    let errorText = 'The assistant is offline right now. You can reach Jack directly at jack.c.parkins@gmail.com.';
+    try {
+      const res = await fetch('/api/ask', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({messages: history.slice(-12)})
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data && data.answer) answer = data.answer;
+      else if (data && data.error) errorText = data.error;
+    } catch (e) { /* network error: keep the default message */ }
+
+    stopTyping();
+    if (answer) {
+      history.push({role: 'assistant', content: answer});
+      addMessage('assistant', answer);
+    } else {
+      history.pop(); // keep the history valid for the next question
+      addMessage('assistant', errorText, 'error');
+    }
+    busy = false;
+    askSend.disabled = false;
+    askInput.focus({preventScroll: true});
+  }
+
+  askForm.addEventListener('submit', e => { e.preventDefault(); ask(askInput.value); });
+  document.querySelectorAll('.suggest button').forEach(b => b.addEventListener('click', () => ask(b.dataset.q)));
+
+  // ---------- Contact form (Netlify Forms) ----------
+  const form = document.getElementById('contactForm');
+  const statusEl = document.getElementById('formStatus');
+  const submitBtn = document.getElementById('submitBtn');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    statusEl.className = 'status';
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    try {
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: new URLSearchParams(new FormData(form)).toString()
+      });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      statusEl.className = 'status ok';
+      statusEl.textContent = "Thanks! Your message was sent, and I'll get back to you soon.";
+    } catch (err) {
+      statusEl.className = 'status err';
+      statusEl.innerHTML = 'Your message could not be sent. Please email me directly at <a href="mailto:jack.c.parkins@gmail.com">jack.c.parkins@gmail.com</a>.';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Message';
+    }
+  });
+</script>
+<script src="eggs.js?v=24" defer></script>
+<script src="nba-model.js?v=1" defer></script>
+</body>
+</html>
